@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Hotel para Plantas — Cuidado profesional de tus plantas mientras viajas. Retiro a domicilio, cuidado experto y devolución. Santiago, Chile." />
+  <meta name="keywords" content="cuidado de plantas Santiago, hotel para plantas, plantas vacaciones, cuidado plantas Chile" />
+  <meta property="og:title" content="Hotel para Plantas 🌿" />
+  <meta property="og:description" content="Retiramos, cuidamos y devolvemos tus plantas. Profesional y con amor." />
+  <meta property="og:type" content="website" />
+  <title>Hotel para Plantas 🌿 — Santiago, Chile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <style>
+    /* ─────────────────────────────────────────
+       TOKENS
+    ───────────────────────────────────────── */
+    :root {
+      --ink:       #1a1a18;
+      --bark:      #3b2f22;
+      --earth:     #6b4f35;
+      --stone:     #9e8e7e;
+      --fog:       #d4ccc4;
+      --paper:     #f4f0ea;
+      --cream:     #faf8f4;
+      --moss:      #3a5c40;
+      --fern:      #5a8060;
+      --sage:      #87ac8a;
+      --mint:      #b8d4bc;
+      --dew:       #e4f0e6;
+      --gold:      #c8922a;
+      --sand:      #e8d5a8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: inherit; border: none; background: none; }
+
+    /* ─────────────────────────────────────────
+       TYPOGRAPHY
+    ───────────────────────────────────────── */
+    .display {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    .serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+    }
+
+    /* ─────────────────────────────────────────
+       ANIMATIONS
+    ───────────────────────────────────────── */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-2deg) translateY(0); }
+      50%       { transform: rotate(2deg) translateY(-6px); }
+    }
+    @keyframes breathe {
+      0%, 100% { opacity: 0.7; transform: scale(1); }
+      50%       { opacity: 1;   transform: scale(1.03); }
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse2 {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(58, 92, 64, 0.4); }
+      50%       { box-shadow: 0 0 0 10px rgba(58, 92, 64, 0); }
+    }
+
+    .rise { animation: rise 0.7s cubic-bezier(.22,.68,0,1.2) both; }
+    .rise-1 { animation-delay: 0.1s; }
+    .rise-2 { animation-delay: 0.22s; }
+    .rise-3 { animation-delay: 0.34s; }
+    .rise-4 { animation-delay: 0.46s; }
+
+    /* ─────────────────────────────────────────
+       NAVBAR
+    ───────────────────────────────────────── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 64px;
+      background: rgba(250, 248, 244, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .nav.scrolled {
+      border-color: rgba(58, 92, 64, 0.12);
+      box-shadow: 0 4px 40px rgba(26, 26, 24, 0.06);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-weight: 700;
+      color: var(--moss); letter-spacing: -0.01em;
+    }
+    .nav-logo .leaf { font-size: 1.5rem; animation: sway 4s ease-in-out infinite; display: inline-block; }
+    .nav-links {
+      display: flex; align-items: center; gap: 2rem;
+    }
+    .nav-links a {
+      font-size: 0.85rem; font-weight: 400; color: var(--bark);
+      transition: color 0.2s; letter-spacing: 0.01em;
+    }
+    .nav-links a:hover { color: var(--moss); }
+    .nav-cta {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--moss); color: var(--cream);
+      padding: 9px 20px; border-radius: 100px;
+      font-size: 0.85rem; font-weight: 500;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover {
+      background: var(--bark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(58, 92, 64, 0.3);
+    }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; padding: 4px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--bark); border-radius: 2px; transition: all 0.3s; }
+
+    .mobile-menu {
+      display: none; position: fixed; top: 64px; left: 0; right: 0;
+      background: var(--cream); border-bottom: 1px solid var(--fog);
+      padding: 1.5rem 5%; flex-direction: column; gap: 1rem; z-index: 99;
+      box-shadow: 0 8px 32px rgba(26,26,24,.08);
+      animation: slideDown 0.25s ease both;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-size: 1rem; color: var(--bark); padding: 0.4rem 0; border-bottom: 1px solid var(--fog); }
+    .mobile-menu .nav-cta { align-self: flex-start; margin-top: 0.5rem; }
+
+    /* ─────────────────────────────────────────
+       HERO
+    ───────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      padding: 100px 5% 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      background: linear-gradient(160deg, var(--cream) 0%, var(--dew) 60%, rgba(184, 212, 188, 0.3) 100%);
+      position: relative; overflow: hidden;
+    }
+
+    /* Decorative botanical shapes */
+    .hero::before {
+      content: '';
+      position: absolute; right: -80px; top: -80px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(135, 172, 138, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; left: -60px; bottom: -60px;
+      width: 380px; height: 380px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(58, 92, 64, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--fern);
+      background: rgba(90, 128, 96, 0.1);
+      padding: 6px 14px; border-radius: 100px;
+      border: 1px solid rgba(90, 128, 96, 0.2);
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5.5vw, 5rem);
+      font-weight: 700; line-height: 1.03;
+      color: var(--ink); margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+    .hero-title em {
+      color: var(--moss); font-style: italic;
+    }
+    .hero-subtitle {
+      font-size: 1.05rem; font-weight: 300;
+      color: var(--earth); line-height: 1.75;
+      max-width: 460px; margin-bottom: 2.5rem;
+    }
+
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 3rem; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--moss); color: var(--cream);
+      padding: 14px 28px; border-radius: 100px;
+      font-size: 0.95rem; font-weight: 500;
+      transition: all 0.2s;
+      border: 2px solid var(--moss);
+    }
+    .btn-primary:hover {
+      background: var(--bark); border-color: var(--bark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(58, 92, 64, 0.28);
+    }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: var(--moss);
+      padding: 14px 28px; border-radius: 100px;
+      font-size: 0.95rem; font-weight: 500;
+      border: 2px solid rgba(58, 92, 64, 0.35);
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover {
+      background: rgba(58, 92, 64, 0.06);
+      border-color: var(--moss);
+    }
+
+    .hero-trust {
+      display: flex; align-items: center; gap: 1.5rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid rgba(58, 92, 64, 0.15);
+    }
+    .trust-item { text-align: center; }
+    .trust-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 700; color: var(--moss); line-height: 1;
+    }
+    .trust-label { font-size: 0.72rem; color: var(--stone); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .trust-divider { width: 1px; height: 40px; background: var(--fog); }
+
+    /* Plant visual */
+    .hero-visual {
+      position: relative; display: flex;
+      align-items: center; justify-content: center;
+      height: 520px;
+    }
+    .plant-card {
+      background: white; border-radius: 28px;
+      padding: 2rem 2rem 2.25rem;
+      width: 280px;
+      box-shadow: 0 32px 72px rgba(26, 26, 24, 0.12),
+                  0 2px 8px rgba(26, 26, 24, 0.06);
+      position: relative; z-index: 2;
+      animation: sway 5s ease-in-out infinite;
+    }
+    .plant-emoji-big {
+      font-size: 5rem; text-align: center;
+      display: block; margin-bottom: 1.25rem;
+      line-height: 1;
+    }
+    .plant-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--ink); text-align: center;
+    }
+    .plant-card-type {
+      font-size: 0.78rem; color: var(--stone);
+      text-align: center; margin-top: 4px;
+    }
+    .plant-status-pill {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--dew); border-radius: 12px;
+      padding: 10px 14px; margin-top: 1.25rem;
+    }
+    .live-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--fern); flex-shrink: 0;
+      animation: pulse2 2s infinite;
+    }
+    .plant-status-text { font-size: 0.78rem; color: var(--moss); font-weight: 500; }
+
+    .float-chip {
+      position: absolute;
+      background: white; border-radius: 16px;
+      padding: 12px 16px;
+      box-shadow: 0 8px 32px rgba(26,26,24,.1);
+      font-size: 0.78rem;
+      animation: breathe 4s ease-in-out infinite;
+    }
+    .float-chip-icon { font-size: 1.2rem; margin-bottom: 4px; }
+    .float-chip-title { font-weight: 600; color: var(--ink); }
+    .float-chip-sub { color: var(--stone); margin-top: 2px; font-size: 0.72rem; }
+    .float-top { top: 50px; right: -10px; animation-delay: 0.7s; }
+    .float-bot { bottom: 80px; left: -15px; animation-delay: 1.4s; }
+
+    /* ─────────────────────────────────────────
+       SECTION BASE
+    ───────────────────────────────────────── */
+    .section {
+      padding: 96px 5%;
+    }
+    .section-center { text-align: center; }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 700; line-height: 1.1;
+      color: var(--ink); margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+    .section-title em { color: var(--moss); font-style: italic; }
+    .section-lead {
+      font-size: 1rem; font-weight: 300;
+      color: var(--earth); line-height: 1.75;
+      max-width: 520px; margin: 0 auto;
+    }
+
+    /* ─────────────────────────────────────────
+       HOW IT WORKS
+    ───────────────────────────────────────── */
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem; margin-top: 3.5rem;
+      position: relative;
+    }
+    .steps-grid::before {
+      content: '';
+      position: absolute; top: 36px; left: 10%; right: 10%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--mint), transparent);
+      z-index: 0;
+    }
+    .step {
+      background: white; border-radius: 20px;
+      padding: 2rem 1.5rem; text-align: center;
+      border: 1px solid rgba(58, 92, 64, 0.08);
+      position: relative; z-index: 1;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+    .step:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 48px rgba(26, 26, 24, 0.09);
+      border-color: rgba(58, 92, 64, 0.2);
+    }
+    .step-circle {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--moss); color: white;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.25rem;
+    }
+    .step-icon { font-size: 1.75rem; margin-bottom: 0.9rem; }
+    .step-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--ink); margin-bottom: 0.5rem;
+    }
+    .step-desc { font-size: 0.82rem; color: var(--stone); line-height: 1.65; font-weight: 300; }
+
+    /* ─────────────────────────────────────────
+       SERVICES
+    ───────────────────────────────────────── */
+    .services-bg {
+      background: var(--ink);
+      position: relative; overflow: hidden;
+    }
+    .services-bg::before {
+      content: '🌿';
+      position: absolute; right: -2rem; top: -2rem;
+      font-size: 18rem; opacity: 0.03;
+      transform: rotate(-15deg);
+      pointer-events: none;
+    }
+    .services-bg .eyebrow { color: var(--sand); }
+    .services-bg .section-title { color: white; }
+    .services-bg .section-lead { color: rgba(255,255,255,.55); }
+
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; margin-top: 3.5rem;
+    }
+    .service-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 22px; padding: 2.25rem 2rem;
+      transition: background 0.25s, border-color 0.25s, transform 0.25s;
+    }
+    .service-card:hover {
+      background: rgba(255,255,255,.07);
+      border-color: rgba(135, 172, 138, 0.3);
+      transform: translateY(-4px);
+    }
+    .service-icon { font-size: 2.5rem; margin-bottom: 1.25rem; display: block; }
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 700; color: white; margin-bottom: 0.75rem;
+    }
+    .service-desc { font-size: 0.85rem; color: rgba(255,255,255,.55); line-height: 1.7; font-weight: 300; margin-bottom: 1.5rem; }
+    .service-includes {
+      list-style: none; display: flex; flex-direction: column; gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .service-includes li {
+      display: flex; align-items: flex-start; gap: 8px;
+      font-size: 0.8rem; color: rgba(255,255,255,.65);
+    }
+    .service-includes li::before { content: '✓'; color: var(--sage); flex-shrink: 0; font-weight: 600; }
+    .service-price {
+      display: flex; align-items: baseline; gap: 6px;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+    .price-from { font-size: 0.72rem; color: rgba(255,255,255,.4); }
+    .price-amount {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 700; color: var(--sand);
+    }
+    .price-period { font-size: 0.78rem; color: rgba(255,255,255,.4); }
+
+    /* ─────────────────────────────────────────
+       TEAM
+    ───────────────────────────────────────── */
+    .team-section { background: var(--paper); }
+    .team-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 2rem; margin-top: 3.5rem; max-width: 700px; margin-left: auto; margin-right: auto;
+    }
+    .team-card {
+      background: white; border-radius: 24px; overflow: hidden;
+      border: 1px solid var(--fog);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .team-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(26,26,24,.09);
+    }
+    .team-header {
+      height: 120px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+      position: relative; overflow: hidden;
+    }
+    .team-header-ana { background: linear-gradient(135deg, var(--dew), var(--mint)); }
+    .team-header-mario { background: linear-gradient(135deg, var(--sand), #f0dba8); }
+    .team-body { padding: 1.5rem; }
+    .team-role {
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--fern); margin-bottom: 0.4rem;
+    }
+    .team-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 700; color: var(--ink); margin-bottom: 0.5rem;
+    }
+    .team-bio { font-size: 0.83rem; color: var(--stone); line-height: 1.65; font-weight: 300; margin-bottom: 1.25rem; }
+    .team-contact {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #25D366; color: white;
+      padding: 9px 18px; border-radius: 100px;
+      font-size: 0.8rem; font-weight: 500;
+      transition: all 0.2s;
+    }
+    .team-contact:hover {
+      background: #1db954;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
+    }
+
+    /* ─────────────────────────────────────────
+       PROCESS DETAIL
+    ───────────────────────────────────────── */
+    .process-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center; margin-top: 1rem;
+    }
+    .process-timeline { display: flex; flex-direction: column; gap: 0; }
+    .pt-item {
+      display: flex; gap: 1.25rem; padding: 1.25rem 0;
+      position: relative;
+    }
+    .pt-item:not(:last-child)::after {
+      content: '';
+      position: absolute; left: 1.15rem; top: 4rem; bottom: -1rem;
+      width: 1px; background: linear-gradient(to bottom, var(--sage), var(--mint));
+    }
+    .pt-dot {
+      width: 2.3rem; height: 2.3rem; border-radius: 50%; flex-shrink: 0;
+      background: var(--dew); border: 2px solid var(--mint);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; position: relative; z-index: 1;
+      transition: background 0.2s;
+    }
+    .pt-item:hover .pt-dot { background: var(--moss); border-color: var(--moss); }
+    .pt-title { font-weight: 600; font-size: 0.92rem; color: var(--ink); margin-bottom: 4px; }
+    .pt-sub { font-size: 0.8rem; color: var(--stone); line-height: 1.6; font-weight: 300; }
+
+    .process-feature-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .pf-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .pf-icon {
+      width: 50px; height: 50px; border-radius: 14px;
+      background: var(--dew); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+    }
+    .pf-title { font-weight: 600; font-size: 0.92rem; color: var(--ink); margin-bottom: 4px; }
+    .pf-desc { font-size: 0.82rem; color: var(--stone); line-height: 1.6; font-weight: 300; }
+
+    /* ─────────────────────────────────────────
+       TESTIMONIALS
+    ───────────────────────────────────────── */
+    .testimonials-bg { background: var(--dew); }
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; margin-top: 3.5rem;
+    }
+    .testi-card {
+      background: white; border-radius: 20px; padding: 2rem;
+      border: 1px solid rgba(135, 172, 138, 0.2);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .testi-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 40px rgba(26,26,24,.07);
+    }
+    .testi-stars { color: var(--gold); letter-spacing: 3px; font-size: 0.9rem; margin-bottom: 1rem; }
+    .testi-text {
+      font-size: 0.88rem; color: var(--bark); line-height: 1.75;
+      font-style: italic; font-weight: 300; margin-bottom: 1.5rem;
+    }
+    .testi-author { display: flex; align-items: center; gap: 0.75rem; }
+    .testi-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--mint); display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .testi-name { font-weight: 600; font-size: 0.85rem; color: var(--ink); }
+    .testi-loc { font-size: 0.72rem; color: var(--stone); margin-top: 2px; }
+
+    /* ─────────────────────────────────────────
+       FAQ
+    ───────────────────────────────────────── */
+    .faq-list {
+      max-width: 680px; margin: 3rem auto 0;
+      display: flex; flex-direction: column; gap: 1px;
+      border: 1px solid var(--fog); border-radius: 16px;
+      overflow: hidden;
+    }
+    .faq-item {
+      background: white;
+      border-bottom: 1px solid var(--fog);
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-question {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 1.5rem;
+      text-align: left; cursor: pointer;
+      font-size: 0.9rem; font-weight: 500; color: var(--ink);
+      transition: background 0.15s;
+    }
+    .faq-question:hover { background: var(--paper); }
+    .faq-chevron {
+      font-size: 0.8rem; color: var(--stone); flex-shrink: 0;
+      transition: transform 0.25s; margin-left: 1rem;
+    }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+    .faq-answer {
+      overflow: hidden; max-height: 0;
+      transition: max-height 0.35s ease, padding 0.2s;
+      font-size: 0.85rem; color: var(--stone); line-height: 1.75;
+      font-weight: 300;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 300px; padding: 0 1.5rem 1.25rem;
+    }
+
+    /* ─────────────────────────────────────────
+       CONTACT / CTA
+    ───────────────────────────────────────── */
+    .cta-section {
+      background: var(--moss);
+      padding: 80px 5%; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: '🌿';
+      position: absolute; left: 5%; top: 50%; transform: translateY(-50%);
+      font-size: 12rem; opacity: 0.06; pointer-events: none;
+    }
+    .cta-section::after {
+      content: '🌿';
+      position: absolute; right: 5%; top: 50%; transform: translateY(-50%) scaleX(-1);
+      font-size: 10rem; opacity: 0.05; pointer-events: none;
+    }
+    .cta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 700; color: white; margin-bottom: 1rem;
+      position: relative; z-index: 1;
+    }
+    .cta-sub {
+      font-size: 1rem; color: rgba(255,255,255,.75);
+      max-width: 480px; margin: 0 auto 2.5rem;
+      line-height: 1.7; font-weight: 300;
+      position: relative; z-index: 1;
+    }
+    .cta-actions { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; position: relative; z-index: 1; }
+    .btn-white {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: white; color: var(--moss);
+      padding: 14px 28px; border-radius: 100px;
+      font-size: 0.95rem; font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn-white:hover {
+      background: var(--cream);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(0,0,0,.2);
+    }
+    .btn-outline-white {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: white;
+      padding: 14px 28px; border-radius: 100px;
+      font-size: 0.95rem; font-weight: 500;
+      border: 2px solid rgba(255,255,255,.45);
+      transition: all 0.2s;
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,.12); border-color: white; }
+
+    /* Contact chips */
+    .contact-chips { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 2.5rem; position: relative; z-index: 1; }
+    .contact-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.1); color: rgba(255,255,255,.9);
+      padding: 8px 18px; border-radius: 100px;
+      font-size: 0.82rem; border: 1px solid rgba(255,255,255,.15);
+      transition: all 0.2s;
+    }
+    .contact-chip:hover { background: rgba(255,255,255,.2); }
+
+    /* ─────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────── */
+    footer {
+      background: var(--bark);
+      padding: 3.5rem 5% 1.75rem;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem; margin-bottom: 3rem;
+    }
+    .footer-brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 700; color: white; margin-bottom: 0.75rem;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .footer-brand-desc {
+      font-size: 0.83rem; color: rgba(255,255,255,.5);
+      line-height: 1.75; font-weight: 300; max-width: 280px;
+    }
+    .footer-col-title {
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: rgba(255,255,255,.35); margin-bottom: 1.1rem;
+    }
+    .footer-links { display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-links a {
+      font-size: 0.83rem; color: rgba(255,255,255,.55);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--sand); }
+    .footer-divider { height: 1px; background: rgba(255,255,255,.07); margin-bottom: 1.5rem; }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.75rem; color: rgba(255,255,255,.3);
+      flex-wrap: wrap; gap: 0.75rem;
+    }
+    .footer-badges { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .footer-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(255,255,255,.06); border-radius: 6px;
+      padding: 4px 10px; font-size: 0.72rem; color: rgba(255,255,255,.45);
+    }
+
+    /* ─────────────────────────────────────────
+       WHATSAPP FLOATING BUTTON
+    ───────────────────────────────────────── */
+    .wa-fab {
+      position: fixed; bottom: 24px; right: 24px; z-index: 200;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: #25D366; color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; box-shadow: 0 6px 24px rgba(37, 211, 102, 0.45);
+      transition: all 0.2s; text-decoration: none;
+      animation: pulse2 3s infinite;
+    }
+    .wa-fab:hover { background: #1db954; transform: scale(1.08); box-shadow: 0 8px 32px rgba(37, 211, 102, 0.55); }
+    .wa-tooltip {
+      position: absolute; right: 70px; top: 50%;
+      transform: translateY(-50%);
+      background: var(--ink); color: white;
+      padding: 6px 14px; border-radius: 8px; white-space: nowrap;
+      font-size: 0.8rem; font-weight: 500; pointer-events: none;
+      opacity: 0; transition: opacity 0.2s; font-family: 'DM Sans', sans-serif;
+    }
+    .wa-fab:hover .wa-tooltip { opacity: 1; }
+
+    /* ─────────────────────────────────────────
+       BOOKING MODAL
+    ───────────────────────────────────────── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 300;
+      background: rgba(26, 26, 24, 0.55);
+      backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center;
+      padding: 1rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: white; border-radius: 28px;
+      width: 100%; max-width: 520px; max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 40px 100px rgba(26, 26, 24, 0.22);
+      animation: rise 0.35s cubic-bezier(.22,.68,0,1.1) both;
+    }
+    .modal-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      padding: 2rem 2rem 0;
+    }
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 700; color: var(--ink);
+    }
+    .modal-sub { font-size: 0.8rem; color: var(--stone); margin-top: 4px; }
+    .modal-close {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--paper); font-size: 1rem; color: var(--stone);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: all 0.15s;
+    }
+    .modal-close:hover { background: var(--fog); color: var(--ink); }
+    .modal-body { padding: 1.5rem 2rem 2rem; }
+    .modal-progress {
+      display: flex; gap: 6px; margin-bottom: 1.75rem;
+    }
+    .mp-step { flex: 1; height: 4px; border-radius: 2px; background: var(--fog); transition: background 0.3s; }
+    .mp-step.active { background: var(--moss); }
+    .mp-step.done   { background: var(--sage); }
+
+    .form-group { margin-bottom: 1.1rem; }
+    .form-label {
+      display: block; font-size: 0.75rem; font-weight: 600;
+      color: var(--stone); margin-bottom: 6px;
+      letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .form-input {
+      width: 100%; padding: 11px 14px; border-radius: 10px;
+      border: 1.5px solid var(--fog);
+      background: var(--paper); font-family: inherit;
+      font-size: 0.9rem; color: var(--ink);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .form-input:focus { outline: none; border-color: var(--sage); background: white; }
+    .form-input::placeholder { color: var(--stone); font-weight: 300; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .plant-type-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .plant-type-btn {
+      aspect-ratio: 1; border-radius: 14px; border: 2px solid var(--fog);
+      background: var(--paper); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 4px;
+      font-size: 1.6rem; cursor: pointer; transition: all 0.18s;
+    }
+    .plant-type-btn:hover { border-color: var(--sage); background: var(--dew); }
+    .plant-type-btn.selected { border-color: var(--moss); background: rgba(58, 92, 64, 0.06); }
+    .plant-type-label { font-size: 0.65rem; font-weight: 500; color: var(--stone); }
+
+    .plan-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1.25rem; }
+    .plan-opt {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px; border-radius: 12px; cursor: pointer;
+      border: 2px solid var(--fog); transition: all 0.18s;
+      background: var(--paper);
+    }
+    .plan-opt:hover { border-color: var(--sage); }
+    .plan-opt.selected { border-color: var(--moss); background: rgba(58,92,64,.04); }
+    .plan-opt-name { font-weight: 600; font-size: 0.88rem; color: var(--ink); }
+    .plan-opt-desc { font-size: 0.72rem; color: var(--stone); margin-top: 2px; }
+    .plan-opt-price { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 700; color: var(--moss); }
+
+    .summary-box {
+      background: var(--paper); border-radius: 14px;
+      padding: 1.25rem; margin-bottom: 1.25rem;
+    }
+    .summary-row {
+      display: flex; justify-content: space-between;
+      font-size: 0.85rem; padding: 5px 0; color: var(--earth);
+    }
+    .summary-row.total {
+      font-weight: 700; color: var(--moss);
+      border-top: 1px solid var(--fog);
+      padding-top: 10px; margin-top: 5px;
+      font-size: 0.95rem;
+    }
+
+    .modal-footer-btns { display: flex; gap: 10px; margin-top: 1.5rem; }
+    .btn-back {
+      flex: 1; padding: 12px; border-radius: 100px;
+      border: 1.5px solid var(--fog); font-family: inherit;
+      font-size: 0.88rem; color: var(--stone); transition: all 0.18s;
+    }
+    .btn-back:hover { border-color: var(--stone); color: var(--ink); }
+    .btn-advance {
+      flex: 2; background: var(--moss); color: white;
+      border-radius: 100px; padding: 12px; font-family: inherit;
+      font-size: 0.88rem; font-weight: 500; transition: all 0.2s;
+    }
+    .btn-advance:hover { background: var(--bark); }
+
+    .success-screen { text-align: center; padding: 1rem 0; }
+    .success-icon { font-size: 4.5rem; display: block; margin-bottom: 1.25rem; animation: breathe 3s ease-in-out infinite; }
+    .success-title { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; color: var(--moss); margin-bottom: 0.75rem; }
+    .success-desc { font-size: 0.9rem; color: var(--stone); line-height: 1.75; font-weight: 300; }
+    .tracking-code {
+      display: inline-block; background: var(--paper);
+      border: 1.5px dashed var(--sage); border-radius: 12px;
+      padding: 10px 24px; margin: 1.25rem 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 700; color: var(--moss);
+      letter-spacing: 0.1em;
+    }
+    .wa-confirm-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #25D366; color: white;
+      padding: 13px 24px; border-radius: 100px;
+      font-size: 0.9rem; font-weight: 600; margin-top: 1rem;
+      transition: all 0.2s; text-decoration: none;
+    }
+    .wa-confirm-btn:hover { background: #1db954; transform: translateY(-1px); }
+
+    /* ─────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; padding-top: 120px; }
+      .hero-visual { display: none; }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid::before { display: none; }
+      .services-grid { grid-template-columns: 1fr; max-width: 480px; margin: 3.5rem auto 0; }
+      .process-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .testimonials-grid { grid-template-columns: 1fr; max-width: 480px; margin: 3.5rem auto 0; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .hero { padding: 90px 5% 60px; }
+      .hero-title { font-size: 2.6rem; }
+      .section { padding: 64px 5%; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr; max-width: 360px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .form-row { grid-template-columns: 1fr; }
+      .modal { border-radius: 16px; margin: 0.5rem; }
+    }
+    @media (max-width: 480px) {
+      .hero-actions { flex-direction: column; }
+      .hero-trust { gap: 1rem; }
+      .trust-divider { display: none; }
+      .cta-actions { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════ -->
+  <nav class="nav" id="nav">
+    <a href="#inicio" class="nav-logo">
+      <span class="leaf">🌿</span>
+      Hotel para Plantas
+    </a>
+    <div class="nav-links">
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#testimonios">Testimonios</a>
+      <a href="#preguntas">FAQ</a>
+    </div>
+    <a href="#" class="nav-cta" onclick="openModal(); return false;">
+      🌱 Agendar retiro
+    </a>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#como-funciona" onclick="toggleMenu()">Cómo funciona</a>
+    <a href="#servicios" onclick="toggleMenu()">Servicios</a>
+    <a href="#equipo" onclick="toggleMenu()">Equipo</a>
+    <a href="#testimonios" onclick="toggleMenu()">Testimonios</a>
+    <a href="#preguntas" onclick="toggleMenu()">Preguntas frecuentes</a>
+    <a href="#" class="nav-cta" onclick="openModal(); toggleMenu(); return false;">🌱 Agendar retiro</a>
+  </div>
+
+
+  <!-- ═══════════════════════════════════
+       HERO
+  ═══════════════════════════════════ -->
+  <section class="hero" id="inicio">
+    <div>
+      <div class="hero-eyebrow rise">
+        🌿 Santiago, Chile · Servicio a domicilio
+      </div>
+      <h1 class="hero-title rise rise-1">
+        Tus plantas merecen<br>
+        unas <em>vacaciones<br>de lujo</em>
+      </h1>
+      <p class="hero-subtitle rise rise-2">
+        Retiramos tus plantas, las cuidamos con amor experto y las devolvemos radiantes.
+        Para cuando viajas, trabajas o simplemente necesitas un descanso.
+      </p>
+      <div class="hero-actions rise rise-3">
+        <a href="#" class="btn-primary" onclick="openModal(); return false;">
+          🌿 Agendar retiro ahora
+        </a>
+        <a href="#como-funciona" class="btn-secondary">
+          Ver cómo funciona ↓
+        </a>
+      </div>
+      <div class="hero-trust rise rise-4">
+        <div class="trust-item">
+          <div class="trust-num">500+</div>
+          <div class="trust-label">Plantas cuidadas</div>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <div class="trust-num">100%</div>
+          <div class="trust-label">Satisfacción</div>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <div class="trust-num">5★</div>
+          <div class="trust-label">Calificación</div>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <div class="trust-num">3 años</div>
+          <div class="trust-label">De experiencia</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="plant-card">
+        <span class="plant-emoji-big">🌿</span>
+        <div class="plant-card-name">Monstera Deliciosa</div>
+        <div class="plant-card-type">Tropical · En cuidado</div>
+        <div class="plant-status-pill">
+          <div class="live-dot"></div>
+          <span class="plant-status-text">Siendo regada · Día 3</span>
+        </div>
+      </div>
+      <div class="float-chip float-top">
+        <div class="float-chip-icon">📸</div>
+        <div class="float-chip-title">Foto de seguimiento</div>
+        <div class="float-chip-sub">¡Tu planta está radiante!</div>
+      </div>
+      <div class="float-chip float-bot">
+        <div class="float-chip-icon">🚐</div>
+        <div class="float-chip-title">Retiro confirmado</div>
+        <div class="float-chip-sub">Hoy · 10:00 – 12:00</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════
+       CÓMO FUNCIONA
+  ═══════════════════════════════════ -->
+  <section class="section section-center" id="como-funciona">
+    <div class="eyebrow">Proceso</div>
+    <h2 class="section-title">Así de <em>simple y fácil</em></h2>
+    <p class="section-lead">Cuatro pasos y tus plantas quedan en las mejores manos de Santiago</p>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-circle">1</div>
+        <div class="step-icon">📱</div>
+        <div class="step-title">Agenda en línea</div>
+        <div class="step-desc">Selecciona tus plantas, elige fechas y confirma el retiro por WhatsApp o en nuestra web en 3 minutos.</div>
+      </div>
+      <div class="step">
+        <div class="step-circle">2</div>
+        <div class="step-icon">🚐</div>
+        <div class="step-title">Mario las retira</div>
+        <div class="step-desc">Mario llega a tu domicilio en el horario acordado con embalaje especializado para cada tipo de planta.</div>
+      </div>
+      <div class="step">
+        <div class="step-circle">3</div>
+        <div class="step-icon">🌿</div>
+        <div class="step-title">Ana María las cuida</div>
+        <div class="step-desc">Riego personalizado, iluminación, abono y amor experto. Recibes fotos durante toda la estadía.</div>
+      </div>
+      <div class="step">
+        <div class="step-circle">4</div>
+        <div class="step-icon">🏠</div>
+        <div class="step-title">Devolución garantizada</div>
+        <div class="step-desc">Mario las trae de vuelta a casa o las retiras en nuestra instalación. Con reporte de salud incluido.</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════
+       SERVICIOS Y PRECIOS
+  ═══════════════════════════════════ -->
+  <section class="section services-bg section-center" id="servicios">
+    <div class="eyebrow">Planes y precios</div>
+    <h2 class="section-title" style="color:white;">Para cada planta,<br><em style="color:var(--sage);">el cuidado que merece</em></h2>
+    <p class="section-lead">Sin costos ocultos. Retiro y devolución siempre incluidos.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-icon">🌵</span>
+        <div class="service-name">Plan Básico</div>
+        <div class="service-desc">Ideal para cactus, suculentas y plantas resistentes que no necesitan atención diaria.</div>
+        <ul class="service-includes">
+          <li>Riego 2 veces por semana</li>
+          <li>Revisión de estado general</li>
+          <li>Foto de seguimiento quincenal</li>
+          <li>Retiro y devolución incluidos</li>
+        </ul>
+        <div class="service-price">
+          <span class="price-from">desde</span>
+          <span class="price-amount">$9.900</span>
+          <span class="price-period">/ semana</span>
+        </div>
+      </div>
+      <div class="service-card" style="border-color:rgba(135,172,138,.35)">
+        <span class="service-icon">🌿</span>
+        <div class="service-name">Plan Premium ⭐</div>
+        <div class="service-desc">Para plantas tropicales, orquídeas y especies que requieren atención frecuente y condiciones especiales.</div>
+        <ul class="service-includes">
+          <li>Riego y niebla diaria personalizada</li>
+          <li>Abono según especie</li>
+          <li>Fotos de seguimiento semanales</li>
+          <li>Control de plagas preventivo</li>
+          <li>Reporte de salud al devolver</li>
+        </ul>
+        <div class="service-price">
+          <span class="price-from">desde</span>
+          <span class="price-amount">$19.900</span>
+          <span class="price-period">/ semana</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🏆</span>
+        <div class="service-name">Plan VIP</div>
+        <div class="service-desc">Cuidado total para colecciones valiosas, bonsáis, palmas y especies exóticas de alto valor.</div>
+        <ul class="service-includes">
+          <li>Atención diaria personalizada por Ana María</li>
+          <li>Condiciones de temperatura y humedad controladas</li>
+          <li>Fotos y video semanal</li>
+          <li>Consulta botánica incluida</li>
+          <li>Garantía total de salud</li>
+          <li>Entrega con informe detallado</li>
+        </ul>
+        <div class="service-price">
+          <span class="price-from">desde</span>
+          <span class="price-amount">$34.900</span>
+          <span class="price-period">/ semana</span>
+        </div>
+      </div>
+    </div>
+    <p style="color:rgba(255,255,255,.4); font-size:.82rem; margin-top:2rem;">
+      * Precios por planta. Descuentos por volumen disponibles. Consulta por estadías de más de 4 semanas.
+    </p>
+  </section>
+
+
+  <!-- ═══════════════════════════════════
+       NUESTRO EQUIPO
+  ═══════════════════════════════════ -->
+  <section class="section section-center team-section" id="equipo">
+    <div class="eyebrow">Quiénes somos</div>
+    <h2 class="section-title">Personas reales que<br><em>aman las plantas</em></h2>
+    <p class="section-lead">No somos una empresa anónima. Somos Ana María y Mario: tu planta va a manos conocidas.</p>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-header team-header-ana">🌸</div>
+        <div class="team-body">
+          <div class="team-role">Fundadora &amp; Cuidadora Principal</div>
+          <div class="team-name">Ana María Gallardo</div>
+          <div class="team-bio">Botánica de vocación con más de 10 años cuidando plantas. Fundó Hotel para Plantas porque sabe cuánto vale una planta para quien la cuida. Conoce cada especie, cada necesidad y cada capricho floral.</div>
+          <a href="https://wa.me/56967076484?text=Hola%20Ana%20Mar%C3%ADa!%20Me%20interesa%20el%20servicio%20de%20Hotel%20para%20Plantas%20🌿"
+             class="team-contact" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp · +56 9 6707 6484
+          </a>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-header team-header-mario">🚐</div>
+        <div class="team-body">
+          <div class="team-role">Encargado de Envíos y Despacho</div>
+          <div class="team-name">Mario Reyes</div>
+          <div class="team-bio">El hombre que garantiza que tus plantas lleguen perfectas. Mario maneja con la misma delicadeza que si fueran sus propias. Puntual, cuidadoso y siempre disponible para coordinar el horario que mejor te acomode.</div>
+          <a href="https://wa.me/56951821360?text=Hola%20Mario!%20Necesito%20coordinar%20un%20retiro%20de%20plantas%20🌿"
+             class="team-contact" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp · +56 9 5182 1360
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════
+       DETALLE DEL SERVICIO / LOGÍSTICA
+  ═══════════════════════════════════ -->
+  <section class="section" id="logistica">
+    <div class="process-grid">
+      <div>
+        <div class="eyebrow">Logística</div>
+        <h2 class="section-title">Retiro y entrega<br><em>sin preocupaciones</em></h2>
+        <p class="section-lead" style="margin:0;text-align:left;margin-bottom:2.5rem;">Coordinas directamente con Mario por WhatsApp. Sin formularios complicados, sin esperas.</p>
+        <div class="process-feature-list">
+          <div class="pf-item">
+            <div class="pf-icon">📍</div>
+            <div>
+              <div class="pf-title">A toda la RM de Santiago</div>
+              <div class="pf-desc">Retiro y devolución en todas las comunas del Gran Santiago. Consulta por zonas extremas.</div>
+            </div>
+          </div>
+          <div class="pf-item">
+            <div class="pf-icon">⏰</div>
+            <div>
+              <div class="pf-title">Ventanas de 2 horas</div>
+              <div class="pf-desc">Elige tu horario preferido. Disponible de lunes a sábado, 08:00 a 20:00 hrs.</div>
+            </div>
+          </div>
+          <div class="pf-item">
+            <div class="pf-icon">📦</div>
+            <div>
+              <div class="pf-title">Embalaje especializado</div>
+              <div class="pf-desc">Cajas ventiladas, sujeción anti-volcado y protección UV para el transporte.</div>
+            </div>
+          </div>
+          <div class="pf-item">
+            <div class="pf-icon">🛡️</div>
+            <div>
+              <div class="pf-title">Garantía de salud</div>
+              <div class="pf-desc">Si algo sale mal bajo nuestro cuidado, lo resolvemos. Tu planta, nuestra responsabilidad.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="process-timeline">
+          <div class="pt-item">
+            <div class="pt-dot">📱</div>
+            <div>
+              <div class="pt-title">Contactas por WhatsApp</div>
+              <div class="pt-sub">Le escribes a Ana María o Mario y acuerdan fecha, hora y número de plantas.</div>
+            </div>
+          </div>
+          <div class="pt-item">
+            <div class="pt-dot">🚐</div>
+            <div>
+              <div class="pt-title">Mario llega a tu puerta</div>
+              <div class="pt-sub">Con embalaje especializado. Revisa cada planta contigo y confirma el estado inicial.</div>
+            </div>
+          </div>
+          <div class="pt-item">
+            <div class="pt-dot">🌿</div>
+            <div>
+              <div class="pt-title">Ana María las cuida</div>
+              <div class="pt-sub">Riego, abono, luz, cariño. Recibes fotos de seguimiento mientras estás de viaje.</div>
+            </div>
+          </div>
+          <div class="pt-item">
+            <div class="pt-dot">📸</div>
+            <div>
+              <div class="pt-title">Reporte de salud</div>
+              <div class="pt-sub">Antes de devolver, Ana María prepara un informe del estado de cada planta.</div>
+            </div>
+          </div>
+          <div class="pt-item">
+            <div class="pt-dot">🏠</div>
+            <div>
+              <div class="pt-title">De vuelta en casa</div>
+              <div class="pt-sub">Mario las devuelve en el horario acordado, sanas y felices, listas para estar en casa.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════
+       TESTIMONIOS
+  ═══════════════════════════════════ -->
+  <section class="section section-center testimonials-bg" id="testimonios">
+    <div class="eyebrow">Testimonios</div>
+    <h2 class="section-title">Lo que dicen quienes<br><em>ya confían en nosotros</em></h2>
+    <div class="testimonials-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"Me fui 3 semanas de vacaciones completamente tranquila. Mi Monstera llegó con dos hojas nuevas. Ana María les tiene una paciencia y un amor increíble."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">👩‍🦱</div>
+          <div>
+            <div class="testi-name">Valentina M.</div>
+            <div class="testi-loc">Las Condes, Santiago</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"Tengo una colección de orquídeas muy delicadas. No podía creer que Mario las manejara con tanta delicadeza. El servicio VIP vale absolutamente cada peso."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">👨‍💼</div>
+          <div>
+            <div class="testi-name">Rodrigo P.</div>
+            <div class="testi-loc">Vitacura, Santiago</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"Lo que más me gustó fue poder escribirle a Ana María en cualquier momento y saber cómo estaban mis plantas. Esa tranquilidad no tiene precio cuando estás de viaje."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">👩‍⚕️</div>
+          <div>
+            <div class="testi-name">Catalina R.</div>
+            <div class="testi-loc">Providencia, Santiago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════
+       FAQ
+  ═══════════════════════════════════ -->
+  <section class="section section-center" id="preguntas">
+    <div class="eyebrow">Preguntas frecuentes</div>
+    <h2 class="section-title">Todo lo que<br><em>necesitas saber</em></h2>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          ¿Qué comunas de Santiago cubren?
+          <span class="faq-chevron">▼</span>
+        </button>
+        <div class="faq-answer">Cubrimos todas las comunas de la Región Metropolitana: Las Condes, Vitacura, Providencia, Santiago Centro, Ñuñoa, La Florida, Maipú, Pudahuel, entre otras. Para comunas más alejadas, consultar disponibilidad y posible recargo por distancia con Mario al +56 9 5182 1360.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          ¿Con cuánta anticipación debo agendar?
+          <span class="faq-chevron">▼</span>
+        </button>
+        <div class="faq-answer">Recomendamos agendar con al menos 48 horas de anticipación para asegurar disponibilidad en el horario que prefieres. En temporada alta (diciembre-enero, Semana Santa) es mejor hacerlo con 5-7 días de anticipación. Para urgencias, escríbenos por WhatsApp y haremos lo posible.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          ¿Cuántas plantas puedo dejar?
+          <span class="faq-chevron">▼</span>
+        </button>
+        <div class="faq-answer">No hay límite mínimo ni máximo. Desde 1 planta hasta colecciones completas de 50+ plantas. Para colecciones grandes de más de 20 plantas, te recomendamos coordinar con anticipación para organizar el transporte en varias visitas si es necesario.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          ¿Qué pasa si mi planta se enferma durante la estadía?
+          <span class="faq-chevron">▼</span>
+        </button>
+        <div class="faq-answer">Ana María es experta en detectar y tratar enfermedades. Si una planta presenta problemas bajo nuestro cuidado, lo tratamos sin costo adicional y te avisamos inmediatamente. En el muy improbable caso de que una planta no pueda recuperarse, nos hacemos responsables con una compensación acordada.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          ¿Cómo se paga el servicio?
+          <span class="faq-chevron">▼</span>
+        </button>
+        <div class="faq-answer">Aceptamos transferencia bancaria, efectivo y en el futuro próximo Mercado Pago. El pago se realiza al momento del retiro. Para estadías de más de 3 semanas, se puede acordar un pago en dos cuotas.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          ¿Puedo extender la estadía de mi planta?
+          <span class="faq-chevron">▼</span>
+        </button>
+        <div class="faq-answer">¡Por supuesto! Si tus planes cambian y necesitas más tiempo, solo avísanos por WhatsApp con al menos 24 horas de anticipación antes de la fecha original de devolución. Ajustamos el precio de forma proporcional a los días adicionales.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          ¿Qué tipos de plantas no aceptan?
+          <span class="faq-chevron">▼</span>
+        </button>
+        <div class="faq-answer">Aceptamos la gran mayoría de plantas de interior y algunas de exterior. No recibimos plantas con plagas activas severas sin tratamiento previo, ni plantas que requieran condiciones muy especiales que no podamos garantizar (ej: plantas carnívoras que necesitan insectos vivos). Consulta cualquier caso especial directamente con Ana María.</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════
+       CTA FINAL
+  ═══════════════════════════════════ -->
+  <section class="cta-section" id="contacto">
+    <h2 class="cta-title">¿Lista para dejar tus<br>plantas en buenas manos?</h2>
+    <p class="cta-sub">Escríbenos hoy y coordinamos el retiro para cuando lo necesites. Ana María y Mario están esperando.</p>
+    <div class="cta-actions">
+      <a href="#" class="btn-white" onclick="openModal(); return false;">
+        🌿 Agendar retiro ahora
+      </a>
+      <a href="https://wa.me/56967076484?text=Hola%20Ana%20Mar%C3%ADa!%20Quiero%20saber%20m%C3%A1s%20sobre%20Hotel%20para%20Plantas%20🌿"
+         class="btn-outline-white" target="_blank" rel="noopener">
+        💬 Escribir por WhatsApp
+      </a>
+    </div>
+    <div class="contact-chips">
+      <a href="https://wa.me/56967076484" class="contact-chip" target="_blank" rel="noopener">
+        🌿 Ana María · +56 9 6707 6484
+      </a>
+      <a href="https://wa.me/56951821360" class="contact-chip" target="_blank" rel="noopener">
+        🚐 Mario (envíos) · +56 9 5182 1360
+      </a>
+      <span class="contact-chip">📍 Santiago, Chile</span>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════ -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">🌿 Hotel para Plantas</div>
+        <div class="footer-brand-desc">El hogar temporal más cuidadoso para tus plantas. Porque ellas también merecen una estadía de calidad mientras tú te tomas un descanso.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Servicios</div>
+        <div class="footer-links">
+          <a href="#servicios">Plan Básico</a>
+          <a href="#servicios">Plan Premium</a>
+          <a href="#servicios">Plan VIP</a>
+          <a href="#" onclick="openModal(); return false;">Agendar retiro</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Información</div>
+        <div class="footer-links">
+          <a href="#como-funciona">Cómo funciona</a>
+          <a href="#equipo">Nuestro equipo</a>
+          <a href="#testimonios">Testimonios</a>
+          <a href="#preguntas">Preguntas frecuentes</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Contacto</div>
+        <div class="footer-links">
+          <a href="https://wa.me/56967076484" target="_blank">Ana María · +56 9 6707 6484</a>
+          <a href="https://wa.me/56951821360" target="_blank">Mario (envíos) · +56 9 5182 1360</a>
+          <a href="mailto:hotelparaplantas@gmail.com">hotelparaplantas@gmail.com</a>
+          <a href="#">Santiago, Chile</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <span>© 2025 Hotel para Plantas · Ana María Gallardo · Santiago, Chile</span>
+      <div class="footer-badges">
+        <span class="footer-badge">🌱 Eco-consciente</span>
+        <span class="footer-badge">🛡️ Garantía de salud</span>
+        <span class="footer-badge">⭐ 5 estrellas</span>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════════════════════════
+       WHATSAPP FAB
+  ═══════════════════════════════════ -->
+  <a href="https://wa.me/56967076484?text=Hola%20Ana%20Mar%C3%ADa!%20Me%20interesa%20el%20servicio%20de%20Hotel%20para%20Plantas%20🌿"
+     class="wa-fab" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span class="wa-tooltip">Chatea con nosotros</span>
+  </a>
+
+
+  <!-- ═══════════════════════════════════
+       BOOKING MODAL
+  ═══════════════════════════════════ -->
+  <div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="modalTitle">Agendar retiro 🌿</div>
+          <div class="modal-sub" id="modalSub">Paso 1 de 3 · Tus plantas</div>
+        </div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-progress" id="modalProgress">
+          <div class="mp-step active" id="step-dot-1"></div>
+          <div class="mp-step" id="step-dot-2"></div>
+          <div class="mp-step" id="step-dot-3"></div>
+        </div>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════ -->
+  <script>
+    // ── Navbar scroll ──────────────────────────
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // ── Mobile menu ────────────────────────────
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('mobileMenu');
+      const hamburger = document.getElementById('hamburger');
+      if (menu.classList.contains('open') && !menu.contains(e.target) && !hamburger.contains(e.target)) {
+        menu.classList.remove('open');
+      }
+    });
+
+    // ── FAQ accordion ──────────────────────────
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    // ── Booking Modal ──────────────────────────
+    let bookingData = {
+      plantTypes: [],
+      plantCount: 1,
+      name: '', phone: '', address: '', date: '', timeSlot: '', plan: 'premium'
+    };
+    let currentStep = 1;
+
+    const PLANT_TYPES_DATA = [
+      { emoji: '🌿', label: 'Tropical' }, { emoji: '🌵', label: 'Cactus' },
+      { emoji: '🌸', label: 'Orquídea' }, { emoji: '🎋', label: 'Bambú' },
+      { emoji: '🌱', label: 'Suculenta' }, { emoji: '🌳', label: 'Árbol' },
+      { emoji: '🍃', label: 'Helechos' }, { emoji: '🌺', label: 'Bromelia' },
+    ];
+    const PLANS = [
+      { id: 'basico',  name: 'Plan Básico',   price: '$9.900',  desc: 'Riego 2×/semana · Foto quincenal' },
+      { id: 'premium', name: 'Plan Premium',  price: '$19.900', desc: 'Riego diario · Foto semanal · Control plagas' },
+      { id: 'vip',     name: 'Plan VIP',      price: '$34.900', desc: 'Cuidado diario personal · Garantía total' },
+    ];
+    const PRICES = { basico: 9900, premium: 19900, vip: 34900 };
+    const TIMES  = ['08:00 – 10:00','10:00 – 12:00','12:00 – 14:00','14:00 – 16:00','16:00 – 18:00','18:00 – 20:00'];
+
+    function openModal() {
+      currentStep = 1;
+      bookingData = { plantTypes: [], plantCount: 1, name:'', phone:'', address:'', date:'', timeSlot:'', plan:'premium' };
+      document.getElementById('modalOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      renderStep();
+    }
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function handleOverlayClick(e) {
+      if (e.target === document.getElementById('modalOverlay')) closeModal();
+    }
+
+    function updateProgress() {
+      [1,2,3].forEach(n => {
+        const el = document.getElementById('step-dot-' + n);
+        el.className = 'mp-step' + (n < currentStep ? ' done' : n === currentStep ? ' active' : '');
+      });
+      const titles = ['Tus plantas','Tus datos','Confirmar pedido'];
+      const subs   = ['Paso 1 de 3 · Tus plantas','Paso 2 de 3 · Datos de contacto','Paso 3 de 3 · Revisa y confirma'];
+      document.getElementById('modalTitle').textContent = 'Agendar retiro 🌿';
+      document.getElementById('modalSub').textContent   = subs[currentStep - 1];
+    }
+
+    function renderStep() {
+      updateProgress();
+      const c = document.getElementById('modalContent');
+      if (currentStep === 1) renderStep1(c);
+      else if (currentStep === 2) renderStep2(c);
+      else if (currentStep === 3) renderStep3(c);
+    }
+
+    function renderStep1(c) {
+      c.innerHTML = `
+        <p style="font-size:.85rem;color:var(--stone);margin-bottom:1.25rem;font-weight:300;">¿Qué tipos de plantas quieres dejar con nosotros?</p>
+        <div class="plant-type-grid" id="plantTypeGrid">
+          ${PLANT_TYPES_DATA.map((p,i) =>
+            `<button class="plant-type-btn${bookingData.plantTypes.includes(i) ? ' selected' : ''}"
+              onclick="togglePlantType(${i})" data-idx="${i}">
+              <span>${p.emoji}</span>
+              <span class="plant-type-label">${p.label}</span>
+            </button>`).join('')}
+        </div>
+        <div class="form-group" style="margin-top:1.25rem;">
+          <label class="form-label">¿Cuántas plantas en total?</label>
+          <input class="form-input" type="number" min="1" max="50"
+            value="${bookingData.plantCount}"
+            oninput="bookingData.plantCount=+this.value"
+            placeholder="Ej: 3" />
+        </div>
+        <div class="modal-footer-btns">
+          <button class="btn-advance" onclick="goStep(2)">Continuar →</button>
+        </div>`;
+    }
+
+    function renderStep2(c) {
+      c.innerHTML = `
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Nombre completo</label>
+            <input class="form-input" placeholder="Tu nombre" value="${bookingData.name}" oninput="bookingData.name=this.value" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">WhatsApp</label>
+            <input class="form-input" placeholder="+56 9 ..." value="${bookingData.phone}" oninput="bookingData.phone=this.value" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Dirección de retiro</label>
+          <input class="form-input" placeholder="Calle, número, comuna" value="${bookingData.address}" oninput="bookingData.address=this.value" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Fecha de retiro</label>
+            <input class="form-input" type="date" value="${bookingData.date}" oninput="bookingData.date=this.value"
+              min="${new Date(Date.now()+2*86400000).toISOString().split('T')[0]}" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Horario preferido</label>
+            <select class="form-input" onchange="bookingData.timeSlot=this.value">
+              <option value="">Seleccionar…</option>
+              ${TIMES.map(t => `<option${bookingData.timeSlot===t?' selected':''}>${t}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer-btns">
+          <button class="btn-back" onclick="goStep(1)">← Atrás</button>
+          <button class="btn-advance" onclick="goStep(3)">Continuar →</button>
+        </div>`;
+    }
+
+    function renderStep3(c) {
+      const price = PRICES[bookingData.plan] * bookingData.plantCount;
+      c.innerHTML = `
+        <div class="plan-options">
+          ${PLANS.map(p => `
+            <div class="plan-opt${bookingData.plan===p.id?' selected':''}" onclick="selectPlan('${p.id}')">
+              <div>
+                <div class="plan-opt-name">${p.name}</div>
+                <div class="plan-opt-desc">${p.desc}</div>
+              </div>
+              <div class="plan-opt-price">${p.price}<span style="font-size:.7rem;color:var(--stone)">/sem</span></div>
+            </div>`).join('')}
+        </div>
+        <div class="summary-box">
+          <div class="summary-row"><span>Plantas</span><span>${bookingData.plantCount} planta(s)</span></div>
+          <div class="summary-row"><span>Retiro a domicilio</span><span style="color:var(--fern)">Incluido</span></div>
+          <div class="summary-row"><span>Plan ${PLANS.find(p=>p.id===bookingData.plan)?.name}</span>
+            <span>$${PRICES[bookingData.plan].toLocaleString('es-CL')} × ${bookingData.plantCount}</span></div>
+          <div class="summary-row"><span>Devolución a domicilio</span><span style="color:var(--fern)">Incluida</span></div>
+          <div class="summary-row total"><span>Total primera semana</span><span>$${price.toLocaleString('es-CL')}</span></div>
+        </div>
+        <div class="modal-footer-btns">
+          <button class="btn-back" onclick="goStep(2)">← Atrás</button>
+          <button class="btn-advance" onclick="confirmBooking()">✓ Confirmar pedido</button>
+        </div>`;
+    }
+
+    function togglePlantType(idx) {
+      const arr = bookingData.plantTypes;
+      const i = arr.indexOf(idx);
+      if (i > -1) arr.splice(i, 1); else arr.push(idx);
+      document.querySelectorAll('.plant-type-btn').forEach(btn => {
+        btn.classList.toggle('selected', bookingData.plantTypes.includes(+btn.dataset.idx));
+      });
+    }
+
+    function selectPlan(id) {
+      bookingData.plan = id;
+      renderStep3(document.getElementById('modalContent'));
+    }
+
+    function goStep(n) { currentStep = n; renderStep(); }
+
+    function confirmBooking() {
+      const code = 'HPP-' + Math.random().toString(36).substr(2,6).toUpperCase();
+      const planName = PLANS.find(p=>p.id===bookingData.plan)?.name || '';
+      const plantList = bookingData.plantTypes.map(i => PLANT_TYPES_DATA[i].emoji + ' ' + PLANT_TYPES_DATA[i].label).join(', ') || 'Varias';
+      const waMsg = encodeURIComponent(
+        `Hola Ana María! 🌿 Acabo de agendar el servicio en la web.\n\n` +
+        `📋 *Código:* ${code}\n` +
+        `👤 *Nombre:* ${bookingData.name || 'Por confirmar'}\n` +
+        `📍 *Dirección:* ${bookingData.address || 'Por confirmar'}\n` +
+        `📅 *Fecha retiro:* ${bookingData.date || 'Por confirmar'}\n` +
+        `⏰ *Horario:* ${bookingData.timeSlot || 'Por confirmar'}\n` +
+        `🌿 *Plantas:* ${bookingData.plantCount} (${plantList})\n` +
+        `📋 *Plan:* ${planName}\n\n` +
+        `¿Puedes confirmar la disponibilidad? Gracias!`
+      );
+      const c = document.getElementById('modalContent');
+      document.getElementById('modalProgress').style.display = 'none';
+      document.getElementById('modalSub').textContent = '¡Tu pedido está listo!';
+      c.innerHTML = `
+        <div class="success-screen">
+          <span class="success-icon">🌿</span>
+          <div class="success-title">¡Pedido registrado!</div>
+          <div class="success-desc">
+            Tu código de seguimiento es:
+          </div>
+          <div class="tracking-code">${code}</div>
+          <div class="success-desc">
+            Ahora envíale este resumen a Ana María por WhatsApp para confirmar disponibilidad y detalles finales.
+          </div>
+          <a href="https://wa.me/56967076484?text=${waMsg}"
+             class="wa-confirm-btn" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Confirmar con Ana María por WhatsApp
+          </a>
+          <div style="margin-top:1rem;font-size:.75rem;color:var(--stone);">
+            También puedes llamar a Mario para coordinar el retiro: <a href="tel:+56951821360" style="color:var(--fern);font-weight:500;">+56 9 5182 1360</a>
+          </div>
+        </div>`;
+    }
+
+    // ── Intersection Observer for fade-up ──────
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.style.animation = 'rise 0.6s ease both'; e.target.style.opacity = '1'; } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.step, .service-card, .testi-card, .team-card, .pf-item').forEach(el => {
+      el.style.opacity = '0';
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
